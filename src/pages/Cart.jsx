@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../components/Header";
 import { useDispatch, useSelector } from "react-redux";
 import products from "../data/products";
@@ -18,6 +18,13 @@ const Cart = () => {
   const handleRemoveItem = (cartId) => {
     dispatch(removeItem(cartId));
   };
+  const totalPrice = cartWithProduct.reduce(
+    (sum, item) => sum + item.quantity * item.product.price,
+    0,
+  );
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cartList));
+  }, [cartList]);
   return (
     <>
       <Header />
@@ -41,9 +48,15 @@ const Cart = () => {
             ))}
           </div>
         </div>
-        <div className="flex ">
+        <div className="flex justify-end">
           <div>
-            <p>Total items: {cartWithProduct.length}</p>
+            <p>
+              <span className="font-bold">Total items: </span>{" "}
+              {cartWithProduct.length}
+            </p>
+            <p>
+              <span className="font-bold">Total price: </span> {totalPrice}
+            </p>
           </div>
         </div>
       </div>
