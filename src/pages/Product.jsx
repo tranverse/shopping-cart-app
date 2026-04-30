@@ -1,31 +1,20 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useState } from "react";
 import products from "../data/products";
 import Header from "../components/Header";
 import ProductItem from "../components/ProductItem";
+import { useDispatch, useSelector } from "react-redux";
+import { addProductToCart } from "../redux/cartSlice";
 
 const Product = () => {
-  const [cartList, setCartList] = useState([]);
+  const cartList = useSelector((state) => state.cart.cartList);
+  const dispatch = useDispatch();
   const addProduct = (productId) => {
-    setCartList((prev) => {
-      const cartItem = cartList.find((c) => c.productId === productId);
-      if (cartItem) {
-        return prev.map((item) =>
-          item.productId === productId
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        );
-      } else {
-        return [
-          ...prev,
-          {
-            productId,
-            quantity: 1,
-          },
-        ];
-      }
-    });
+    dispatch(addProductToCart(productId));
   };
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cartList));
+  }, [cartList]);
   return (
     <>
       <Header />
