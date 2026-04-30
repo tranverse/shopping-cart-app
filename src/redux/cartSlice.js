@@ -14,22 +14,22 @@ const cartSlice = createSlice({
         item.quantity += 1;
       } else {
         state.cartList.push({
-          id: state.cartList.length + 1,
+          id: Date.now(),
           productId,
           quantity: 1,
         });
       }
     },
     updateQuantity: (state, action) => {
-      const { cartId, amount } = action.payload;
-      console.log(cartId, amount);
-      const item = state.cartList.find((c) => c.id === cartId);
+      const { cartItemId, amount } = action.payload;
+      console.log(cartItemId, amount);
+      const item = state.cartList.find((c) => c.id === cartItemId);
       item.quantity = item.quantity + amount;
       if (item.quantity < 1) item.quantity = 1;
     },
     removeItem: (state, action) => {
-      const cartId = action.payload;
-      state.cartList = state.cartList.filter((c) => c.id !== cartId);
+      const cartItemId = action.payload;
+      state.cartList = state.cartList.filter((c) => c.id !== cartItemId);
     },
   },
 });

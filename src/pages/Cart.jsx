@@ -12,11 +12,11 @@ const Cart = () => {
 
     return { ...item, product };
   });
-  const handleUpdateQuantity = ({ cartId, amount }) => {
-    dispatch(updateQuantity({ cartId, amount }));
+  const handleUpdateQuantity = ({ cartItemId, amount }) => {
+    dispatch(updateQuantity({ cartItemId, amount }));
   };
-  const handleRemoveItem = (cartId) => {
-    dispatch(removeItem(cartId));
+  const handleRemoveItem = (cartItemId) => {
+    dispatch(removeItem(cartItemId));
   };
   const totalPrice = cartWithProduct.reduce(
     (sum, item) => sum + item.quantity * item.product.price,

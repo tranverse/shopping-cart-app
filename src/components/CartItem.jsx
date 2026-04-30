@@ -1,15 +1,23 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ProductImage from "../assets/product_image.svg";
 import { HiOutlinePlus } from "react-icons/hi2";
 import { HiOutlineMinus } from "react-icons/hi2";
 import { IoTrashOutline } from "react-icons/io5";
 const CartItem = ({ item, updateQuantity, removeItem }) => {
-  const handleUpdateQuantity = ({ cartId, amount }) => {
-    updateQuantity({ cartId, amount });
+  const [value, setValue] = useState(item.quantity);
+
+  const handleUpdateQuantity = ({ cartItemId, amount }) => {
+    updateQuantity({ cartItemId, amount });
   };
-  const handleRemoveItem = (cartId) => {
-    removeItem(cartId);
+  const handleRemoveItem = (cartItemId) => {
+    removeItem(cartItemId);
   };
+  const handleChangeInput = ({ cartItemId, amount }) => {
+    updateQuantity({ cartItemId, amount });
+  };
+  useEffect(() => {
+    setValue(item.quantity);
+  }, [item.quantity]);
   return (
     <div className="grid grid-cols-[2fr_1fr_1fr_1fr_1fr]  items-center  bg-gray-50 my-4 ">
       <div className="flex items-center gap-4">
@@ -24,19 +32,36 @@ const CartItem = ({ item, updateQuantity, removeItem }) => {
           <div
             className="px-1"
             onClick={() =>
-              handleUpdateQuantity({ cartId: item.id, amount: -1 })
+              handleUpdateQuantity({ cartItemId: item.id, amount: -1 })
             }
           >
             <HiOutlineMinus className="cursor-pointer" />
           </div>
           <input
-            type="text"
-            value={item.quantity}
+            min={1}
+            type="number"
+            value={value}
             className="w-10 outline-none border-l border-r border-gray-300 text-center"
+            onChange={(e) => setValue(e.target.value)}
+            onBlur={(e) => {
+              const finalValue = Math.max(Number(e.target.value), 1);
+              setValue(finalValue);
+              handleChangeInput({
+                cartItemId: item.id,
+                amount: finalValue - item.quantity,
+              });
+            }}
+            onKeyDown={(e) => {
+              if (["e", "E", "-", "+"].includes(e.key)) {
+                e.preventDefault();
+              }
+            }}
           />
           <div
             className="px-1"
-            onClick={() => handleUpdateQuantity({ cartId: item.id, amount: 1 })}
+            onClick={() =>
+              handleUpdateQuantity({ cartItemId: item.id, amount: 1 })
+            }
           >
             <HiOutlinePlus className="cursor-pointer" />
           </div>
